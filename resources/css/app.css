@@ -34,3 +34,13 @@
     font-weight: 700;
     font-style: italic;
 }
+
+/* Mobile touch-friendly tap targets */
+@media (max-width: 639px) {
+    #mobile-menu a,
+    #mobile-menu button {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+}

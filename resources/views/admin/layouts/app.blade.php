@@ -14,7 +14,8 @@
                 <div class="flex h-16 items-center justify-between">
                     <div class="flex items-center gap-8">
                         <a href="{{ route('dashboard') }}" class="text-black tinos-bold text-lg">Admin</a>
-                        <div class="flex gap-6">
+                        {{-- Desktop nav --}}
+                        <div class="hidden md:flex gap-6">
                             <a href="{{ route('dashboard') }}"
                                class="py-2 text-sm {{ request()->routeIs('dashboard') ? 'tinos-bold border-b-2 border-black' : 'text-gray-600 hover:text-black' }}">
                                 Dashboard
@@ -49,17 +50,68 @@
                             </a>
                         </div>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="text-gray-600 hover:text-black text-sm tinos-regular">Logout</button>
-                    </form>
+                    <div class="flex items-center gap-4">
+                        <form method="POST" action="{{ route('logout') }}" class="hidden md:block">
+                            @csrf
+                            <button type="submit" class="text-gray-600 hover:text-black text-sm tinos-regular">Logout</button>
+                        </form>
+                        {{-- Mobile hamburger button --}}
+                        <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 text-black" aria-label="Toggle menu">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {{-- Mobile menu --}}
+            <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200">
+                <div class="px-4 py-3 space-y-2">
+                    <a href="{{ route('dashboard') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('dashboard') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Dashboard
+                    </a>
+                    <a href="{{ route('posts.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('posts.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Posts
+                    </a>
+                    <a href="{{ route('projects.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('projects.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Projects
+                    </a>
+                    <a href="{{ route('tracking-links.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('tracking-links.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Links
+                    </a>
+                    <a href="{{ route('redirect-links.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('redirect-links.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Redirects
+                    </a>
+                    <a href="{{ route('plesk.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('plesk.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Plesk
+                    </a>
+                    <a href="{{ route('images.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('images.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Images
+                    </a>
+                    <a href="{{ route('settings.index') }}"
+                       class="block py-2 text-sm {{ request()->routeIs('settings.*') ? 'tinos-bold border-l-3 border-black pl-3' : 'text-gray-600 hover:text-black pl-3' }}">
+                        Settings
+                    </a>
+                    <div class="border-t border-gray-200 pt-2 mt-2">
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="text-gray-600 hover:text-black text-sm tinos-regular py-2 pl-3">Logout</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </nav>
 
         <header class="bg-white border-b border-gray-200">
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <h1 class="text-3xl tinos-bold text-black">@yield('header')</h1>
+            <div class="mx-auto max-w-7xl px-4 py-4 sm:py-6 sm:px-6 lg:px-8">
+                <h1 class="text-2xl sm:text-3xl tinos-bold text-black">@yield('header')</h1>
             </div>
         </header>
 
