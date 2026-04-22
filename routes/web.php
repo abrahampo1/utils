@@ -22,11 +22,13 @@ Route::prefix('dashboard')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+        Route::post('posts/preview', [PostController::class, 'preview'])->name('posts.preview');
         Route::resource('posts', PostController::class);
         Route::resource('projects', ProjectController::class);
         Route::post('projects/reorder', [ProjectController::class, 'reorder'])->name('projects.reorder');
 
         Route::get('images', [ImageController::class, 'index'])->name('images.index');
+        Route::get('images/json', [ImageController::class, 'json'])->name('images.json');
         Route::post('images', [ImageController::class, 'store'])->name('images.store');
         Route::delete('images/{image}', [ImageController::class, 'destroy'])->name('images.destroy');
 
