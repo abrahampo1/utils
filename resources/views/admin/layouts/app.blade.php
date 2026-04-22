@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — Admin</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head')
 </head>
 <body class="h-full tinos-regular">
     <div class="min-h-full">
@@ -135,5 +136,6 @@
     </div>
 
     @yield('scripts')
+    @stack('scripts')
 </body>
 </html>

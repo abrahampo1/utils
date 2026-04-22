@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 class PostController extends Controller
 {
@@ -113,6 +114,22 @@ class PostController extends Controller
         $this->syncTags($post, $data['tags_input'] ?? '');
 
         return redirect()->route('posts.index')->with('success', 'Post updated.');
+    }
+
+    public function preview(Request $request)
+    {
+        $data = $request->validate([
+            'body' => ['nullable', 'string'],
+        ]);
+
+        $converter = new GithubFlavoredMarkdownConverter([
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+        ]);
+
+        return response()->json([
+            'html' => (string) $converter->convert($data['body'] ?? ''),
+        ]);
     }
 
     public function destroy(Post $post)

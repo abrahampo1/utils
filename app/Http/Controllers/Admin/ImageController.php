@@ -16,6 +16,21 @@ class ImageController extends Controller
         return view('admin.images.index', compact('images'));
     }
 
+    public function json(Request $request)
+    {
+        $limit = (int) $request->input('limit', 50);
+        $limit = max(1, min($limit, 100));
+
+        $images = Image::latest()->limit($limit)->get()->map(fn ($image) => [
+            'id' => $image->id,
+            'url' => $image->url,
+            'alt_text' => $image->alt_text,
+            'original_filename' => $image->original_filename,
+        ]);
+
+        return response()->json(['images' => $images]);
+    }
+
     public function store(Request $request)
     {
         $request->validate([
